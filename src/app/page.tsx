@@ -1,65 +1,67 @@
-import Image from "next/image";
+import HeroSection from '@/components/HeroSection';
+import ProductCard from '@/components/ProductCard';
+import CartDrawer from '@/components/CartDrawer';
+import CartTrigger from '@/components/CartTrigger';
+import Footer from '@/components/Footer'; 
+import Script from 'next/script';
+import { Product } from '@/types';
+import ReviewsSection from '@/components/ReviewsSection';
+
+// Mock Data (Gunakan data terbaru Anda)
+const products: Product[] = [
+  {
+    id: '1',
+    name: 'Sosis Solo Ayam',
+    description: 'Alternatif isian ayam cincang yang lebih ringan.',
+    price: 3000,
+    tag: 'Original',
+    image: '/images/sosis-ayam.png',
+  },
+  {
+    id: '2',
+    name: 'Frozen Pack (Isi 10)',
+    description: 'Siap goreng kapan saja, cocok untuk stok di rumah.',
+    price: 35000,
+    tag: 'Best Seller',
+    image: '/images/sosis-frozen.png',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    // UBAH BACKGROUND DISINI: Kita pakai gradient warm cream
+    <main className="min-h-screen bg-linear-to-b from-[#FFFDF5] to-[#FAF9F6] pb-0">
+      <Script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY} strategy="lazyOnload" />
+
+      <HeroSection />
+
+      {/* PERBAIKAN FUNGSI BUTTON */}
+      {/* Tambahkan id="menu-section" agar tombol di Hero bisa scroll ke sini */}
+      <div id="menu-section" className="px-6 py-20 bg-white rounded-t-[3rem] shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] relative z-20">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+              <span className="text-[#E11D48] font-bold text-sm tracking-wider uppercase">Pilihan Menu</span>
+              <h2 className="text-4xl font-extrabold text-gray-900 mt-2">Favorit Keluarga</h2>
+            </div>
+            <p className="text-gray-500 mt-4 md:mt-0 max-w-xs text-sm md:text-right">Dibuat fresh setiap hari dengan bahan pilihan tanpa pengawet.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      <ReviewsSection />
+
+      <CartDrawer />
+      <CartTrigger />
+
+      {/* Tambahkan Footer */}
+      <Footer />
+    </main>
   );
 }
